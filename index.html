@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Italiano Bite | Luxury Dining</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b0b0b;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+header h1{
+color:#d4af37;
+font-size:28px;
+letter-spacing:2px;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+text-align:center;
+}
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.75);
+}
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeUp 1.5s ease;
+}
+.hero h2{
+font-size:55px;
+margin-bottom:25px;
+}
+.hero p{
+font-size:18px;
+opacity:.9;
+margin-bottom:40px;
+}
+.hero button{
+padding:16px 40px;
+margin:10px;
+border:none;
+border-radius:40px;
+background:linear-gradient(135deg,#d4af37,#9c7c19);
+color:#000;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+transition:.4s;
+}
+.hero button:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px #d4af37;
+}
+
+/* ================= MENU ================= */
+.menu{
+padding:140px 60px 80px;
+text-align:center;
+}
+.menu h2{
+font-size:42px;
+color:#d4af37;
+margin-bottom:20px;
+}
+#search{
+padding:16px;
+width:340px;
+border-radius:30px;
+border:none;
+margin-bottom:50px;
+outline:none;
+}
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+.item{
+background:#121212;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 25px 60px rgba(0,0,0,.7);
+transition:.4s;
+position:relative;
+}
+.item:hover{
+transform:translateY(-12px) scale(1.02);
+}
+.item img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+.item h3{
+margin-top:15px;
+font-size:20px;
+}
+.item p{
+color:#d4af37;
+font-weight:bold;
+margin:10px 0;
+}
+.item button{
+margin-bottom:20px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#d4af37;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+.item button:active{
+transform:scale(.85);
+box-shadow:0 0 30px #d4af37;
+}
+
+/* ================= CART ================= */
+.cart{
+background:#080808;
+padding:80px 60px;
+}
+.cart h2{
+color:#d4af37;
+margin-bottom:20px;
+font-size:32px;
+}
+#cart{
+list-style:none;
+margin-bottom:20px;
+}
+#cart li{
+margin-bottom:8px;
+opacity:.9;
+}
+.cart button{
+padding:16px 40px;
+border:none;
+border-radius:40px;
+background:linear-gradient(135deg,#d4af37,#9c7c19);
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ================= FORM ================= */
+.order-form{
+padding:80px 60px;
+display:none;
+animation:fadeUp 1s ease;
+}
+.order-form h2{
+color:#d4af37;
+margin-bottom:30px;
+}
+.order-form input,
+.order-form select{
+width:320px;
+padding:15px;
+margin-bottom:15px;
+border-radius:15px;
+border:none;
+outline:none;
+display:block;
+}
+
+/* ================= SUCCESS ================= */
+.success{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:2000;
+display:none;
+}
+.success-box{
+background:#121212;
+padding:50px;
+border-radius:25px;
+text-align:center;
+animation:pop 0.8s ease;
+}
+.success-box h2{
+color:#4caf50;
+margin-bottom:15px;
+font-size:32px;
+}
+.success-box p{
+opacity:.9;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25d366;
+color:#fff;
+padding:18px;
+border-radius:50%;
+font-size:24px;
+text-decoration:none;
+box-shadow:0 0 25px rgba(37,211,102,.7);
+}
+
+/* ================= FOOTER ================= */
+footer{
+background:#050505;
+text-align:center;
+padding:20px;
+color:#aaa;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes pop{
+0%{transform:scale(.5);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Italiano Bite</h1>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Luxury Italian Experience</h2>
+<p>Crafted with passion, served with elegance</p>
+<button>Order Now</button>
+<button>Reserve Table</button>
+</div>
+</section>
+
+<section class="menu">
+<h2>Our Signature Menu</h2>
+<input id="search" placeholder="Search your favorite dish">
+
+<div class="menu-grid">
+<div class="item" data-name="Chicken Ranch Pizza" data-price="140">
+<img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e">
+<h3>Chicken Ranch Pizza</h3><p>140 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Pepperoni Pizza" data-price="130">
+<img src="https://images.unsplash.com/photo-1601924582975-7e1d68c94c9c">
+<h3>Pepperoni Pizza</h3><p>130 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Shrimp Pizza" data-price="150">
+<img src="https://images.unsplash.com/photo-1548365328-8b849e6c7a3a">
+<h3>Shrimp Pizza</h3><p>150 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Mix Cheese Pizza" data-price="135">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+<h3>Mix Cheese Pizza</h3><p>135 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Veggie Pizza" data-price="125">
+<img src="https://images.unsplash.com/photo-1528137871618-79d2761e3fd5">
+<h3>Veggie Pizza</h3><p>125 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Chocolate Nutella Pie" data-price="95">
+<img src="https://images.unsplash.com/photo-1605472561293-9f6b5f91d39a">
+<h3>Chocolate Nutella Pie</h3><p>95 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Strawberry Nutella Pie" data-price="90">
+<img src="https://images.unsplash.com/photo-1601972599720-bc87c1cbaeb6">
+<h3>Strawberry Nutella Pie</h3><p>90 EGP</p><button>Add to Cart</button>
+</div>
+
+<div class="item" data-name="Classic Veg Pizza" data-price="120">
+<img src="https://images.unsplash.com/photo-1600628422019-5f53c0b86c5d">
+<h3>Classic Veg Pizza</h3><p>120 EGP</p><button>Add to Cart</button>
+</div>
+</div>
+</section>
+
+<section class="cart">
+<h2>Your Cart</h2>
+<ul id="cart"></ul>
+<p>Total: <span id="total">0</span> EGP</p>
+<button id="confirm">Confirm Order</button>
+</section>
+
+<section class="order-form" id="form">
+<h2>Order Details</h2>
+<input placeholder="Full Name">
+<input placeholder="Egyptian Phone Number">
+<select>
+<option>Select Governorate</option>
+<option>Port Said</option>
+<option>New Damietta</option>
+<option>Sharqia</option>
+<option>Giza</option>
+</select>
+<select>
+<option>Payment Method</option>
+<option>Cash on Delivery</option>
+<option>Vodafone Cash</option>
+<option>InstaPay</option>
+</select>
+<button id="finish">Finish Order</button>
+</section>
+
+<div class="success" id="success">
+<div class="success-box">
+<h2>Order Successful 🎉</h2>
+<p>Your order has been confirmed successfully.<br>Our team will contact you shortly.</p>
+</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/201091990876">💬</a>
+
+<footer>
+© 2026 Italiano Bite — Premium Dining Experience
+</footer>
+
+<script>
+let total=0;
+const cart=document.getElementById("cart");
+const totalEl=document.getElementById("total");
+const buttons=document.querySelectorAll(".item button");
+const search=document.getElementById("search");
+const items=document.querySelectorAll(".item");
+const confirm=document.getElementById("confirm");
+const form=document.getElementById("form");
+const finish=document.getElementById("finish");
+const success=document.getElementById("success");
+
+buttons.forEach(btn=>{
+btn.onclick=()=>{
+const item=btn.parentElement;
+const name=item.dataset.name;
+const price=+item.dataset.price;
+const li=document.createElement("li");
+li.textContent=`${name} — ${price} EGP`;
+cart.appendChild(li);
+total+=price;
+totalEl.textContent=total;
+};
+});
+
+search.oninput=()=>{
+const v=search.value.toLowerCase();
+items.forEach(i=>{
+i.style.display=i.dataset.name.toLowerCase().includes(v)?"block":"none";
+});
+};
+
+confirm.onclick=()=>{
+form.style.display="block";
+form.scrollIntoView({behavior:"smooth"});
+};
+
+finish.onclick=()=>{
+success.style.display="flex";
+setTimeout(()=>success.style.display="none",4000);
+};
+</script>
+<script>
+document.getElementById("confirmOrder").addEventListener("click", function () {
+
+  // بيانات العميل (مؤقتة – تقدري بعدين تخليها input)
+  const name = document.getElementById("customerName")?.value || "Not provided";
+  const phone = document.getElementById("customerPhone")?.value || "Not provided";
+  const governorate = document.getElementById("governorate")?.value || "Not selected";
+
+  // عناصر الكارت
+  const cartItems = document.querySelectorAll(".cart ul li");
+
+  let orderDetails = "";
+  let total = 0;
+
+  cartItems.forEach(item => {
+    orderDetails += `- ${item.textContent}%0A`;
+    const price = item.textContent.match(/(\d+)/);
+    if (price) total += Number(price[0]);
+  });
+
+  // رسالة الواتساب
+  const message =
+`🍕 New Order – Italiano Bite
+%0A
+👤 Name: ${name}
+%0A📞 Phone: ${phone}
+%0A📍 Governorate: ${governorate}
+%0A
+🧾 Order:
+%0A${orderDetails}
+%0A💰 Total: ${total} EGP
+%0A
+Thank you ❤️`;
+
+  // رقم الواتساب
+  const whatsappNumber = "201091990876";
+
+  // فتح واتساب
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${message}`,
+    "_blank"
+  );
+});
+</script>
+</body>
+</html>
